@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Models, UseManagerHook, WelcomeConfig } from './types';
 import VAClient from './vaClient';
-import { Events, createClientStateManager } from '@redhat-cloud-services/ai-client-state';
+import { Events } from '@redhat-cloud-services/ai-client-state';
 import VAMessageEntry from '../Components/VAClient/VAMessageEntry';
+import { createConversationScopedStateManager } from './createConversationScopedStateManager';
 
 export default function useVaManager(): UseManagerHook {
   const [welcomeConfig, setWelcomeConfig] = useState<WelcomeConfig | undefined>(undefined);
 
   const stateManager = useMemo(() => {
     const client = new VAClient();
-    const stateManager = createClientStateManager(client);
+    const stateManager = createConversationScopedStateManager(client);
     return stateManager;
   }, []);
 

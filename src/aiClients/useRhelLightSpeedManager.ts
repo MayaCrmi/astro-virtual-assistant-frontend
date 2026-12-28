@@ -1,4 +1,4 @@
-import { createClientStateManager } from '@redhat-cloud-services/ai-client-state';
+import { createConversationScopedStateManager } from './createConversationScopedStateManager';
 import { RHELLightspeedClient } from '@redhat-cloud-services/rhel-lightspeed-client';
 import { useEffect, useMemo, useState } from 'react';
 import { Models, StateManagerConfiguration, UseManagerHook } from './types';
@@ -51,7 +51,7 @@ function useRhelLightSpeedManager(): UseManagerHook {
       baseUrl: window.location.origin + '/api/lightspeed/v1',
       fetchFunction: (...args) => fetch(...args),
     });
-    const stateManager = createClientStateManager(client);
+    const stateManager = createConversationScopedStateManager(client);
 
     const configuration: StateManagerConfiguration<RHELLightspeedClient> = {
       model: Models.RHEL_LIGHTSPEED,

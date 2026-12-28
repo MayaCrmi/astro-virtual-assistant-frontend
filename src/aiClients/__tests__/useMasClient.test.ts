@@ -31,6 +31,11 @@ const mockStateManager = {
   isInitializing: jest.fn(() => false),
   init: jest.fn(),
   getClient: jest.fn(),
+  getState: jest.fn(() => ({ messageInProgress: false, activeConversationId: null, conversations: {}, isInitializing: false })),
+  sendMessage: jest.fn(),
+  setActiveConversationId: jest.fn(),
+  createNewConversation: jest.fn(),
+  notifyAll: jest.fn(),
   subscribe: jest.fn(() => jest.fn()),
 };
 

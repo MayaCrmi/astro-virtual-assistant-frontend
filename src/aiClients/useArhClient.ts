@@ -1,4 +1,4 @@
-import { createClientStateManager } from '@redhat-cloud-services/ai-client-state';
+import { createConversationScopedStateManager } from './createConversationScopedStateManager';
 import { IFDClient } from '@redhat-cloud-services/arh-client';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import { useEffect, useMemo, useState } from 'react';
@@ -90,7 +90,7 @@ function useArhClient(): UseManagerHook {
         });
       },
     });
-    const stateManager = createClientStateManager(client);
+    const stateManager = createConversationScopedStateManager(client);
 
     const configuration: StateManagerConfiguration<IFDClient> = {
       model: Models.ASK_RED_HAT,

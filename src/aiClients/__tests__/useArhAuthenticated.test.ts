@@ -32,7 +32,14 @@ jest.mock('../../Components/UniversalChatbot/UniversalChatbot', () => ({
 
 // Mock AI client state
 jest.mock('@redhat-cloud-services/ai-client-state', () => ({
-  createClientStateManager: jest.fn(() => ({})),
+  createClientStateManager: jest.fn(() => ({
+    getState: jest.fn(() => ({ messageInProgress: false, activeConversationId: null, conversations: {}, isInitializing: false })),
+    sendMessage: jest.fn(),
+    setActiveConversationId: jest.fn(),
+    createNewConversation: jest.fn(),
+    notifyAll: jest.fn(),
+    subscribe: jest.fn(() => jest.fn()),
+  })),
 }));
 
 // Mock ARH client

@@ -1,4 +1,4 @@
-import { createClientStateManager } from '@redhat-cloud-services/ai-client-state';
+import { createConversationScopedStateManager } from './createConversationScopedStateManager';
 import { MASClient } from '@redhat-cloud-services/mas-client';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -64,7 +64,7 @@ function useMasClient(): UseManagerHook {
       // running conversation is reopened).
       fetchFunction: createMasFetch({ baseUrl, chrome }),
     });
-    const stateManager = createClientStateManager(client);
+    const stateManager = createConversationScopedStateManager(client);
     const interactions = new WidgetInteractionController(client);
     const MessageEntry: typeof MASMessageEntry = (props) => React.createElement(MASMessageEntry, { ...props, interactions });
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { LightspeedClient } from '@redhat-cloud-services/lightspeed-client';
-import { createClientStateManager } from '@redhat-cloud-services/ai-client-state';
+import { createConversationScopedStateManager } from './createConversationScopedStateManager';
 import useChrome from '@redhat-cloud-services/frontend-components/useChrome';
 import { useFlag } from '@unleash/proxy-client-react';
 import { Models, StateManagerConfiguration, UseManagerHook } from './types';
@@ -41,7 +41,7 @@ export default function useHccAiManager(): UseManagerHook {
         });
       },
     });
-    const stateManager = createClientStateManager(client);
+    const stateManager = createConversationScopedStateManager(client);
 
     const configuration: StateManagerConfiguration<LightspeedClient> = {
       model: Models.HCC_AI,

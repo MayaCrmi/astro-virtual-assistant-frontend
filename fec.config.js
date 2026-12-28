@@ -25,6 +25,7 @@ module.exports = {
   debug: true,
   useProxy: true,
   proxyVerbose: true,
+  localChrome: true,
   routes: getRoutes(),
   interceptChromeConfig: false,
   moduleFederation: {
